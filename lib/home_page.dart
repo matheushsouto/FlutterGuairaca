@@ -1,3 +1,4 @@
+import 'package:app_inicial/app_routes.dart';
 import 'package:app_inicial/widgets/welcome_text.dart';
 import 'package:flutter/material.dart';
 
@@ -15,7 +16,7 @@ class HomePage extends StatelessWidget {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
-          print('Botão pressionado!');
+          Navigator.pushNamed(context, AppRoutes.detalhes);
         },
         child: const Icon(Icons.add),
       ),
