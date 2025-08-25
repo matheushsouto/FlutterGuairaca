@@ -14,6 +14,13 @@ class _CadastroPageState extends State<CadastroPage> {
   String email = '';
   String senha = '';
 
+  void _mostrarDados() {
+    print("Dados Cadastrados:");
+    print("Nome: $nome");
+    print("Email: $email");
+    print("Senha: $senha");
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -41,8 +48,29 @@ class _CadastroPageState extends State<CadastroPage> {
                 obscureText: true,
                 decoration: const InputDecoration(labelText: "Senha"),
                 onSaved: (value) => senha = value ?? '',
-                validator: (value) => 
-                  value!.length < 6 ? "Minimo de 6 caracteres" : null,
+                validator: (value) =>
+                    value!.length < 6 ? "Minimo de 6 caracteres" : null,
+              ),
+              const SizedBox(height: 20),
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.black,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 40, vertical: 12
+                  ),
+                ),
+                onPressed: () {
+                  if (_formKey.currentState!.validate()) {
+                    _formKey.currentState!.save();
+                    _mostrarDados();
+                  }
+                },
+                child: const Text("Cadastrar",
+                  style: TextStyle(fontSize: 18),
+                ),
               ),
             ],
           ),
